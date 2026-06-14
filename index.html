@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An interactive, zoom-based presentation for junior developers covering JavaScript functions: DRY principle, anatomy, parameters, returns, ES6 arrows, RPG combat simulation, and best practices.">
+  <title>JavaScript: Mastering Functions - Interactive Presentation</title>
+  <!-- Google Fonts for professional developer aesthetic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background Glowing Data Nodes (SVG Particle Overlay) -->
+  <div class="background-grid"></div>
+  <div class="glowing-particles" id="particles"></div>
+
+  <!-- Viewport: Window through which we view the infinite canvas -->
+  <div id="viewport">
+    <!-- Canvas: Scaled and translated dynamically using JavaScript -->
+    <div id="canvas">
+      
+      <!-- SVG Network Lines (connecting nodes to center) -->
+      <svg class="network-lines" id="network-lines" width="2000" height="2000" viewBox="-1000 -1000 2000 2000">
+        <defs>
+          <linearGradient id="glow-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#00f3ff" stop-opacity="0.8"/>
+            <stop offset="100%" stop-color="#d946ef" stop-opacity="0.1"/>
+          </linearGradient>
+          <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="8" result="blur" />
+            <feComposite in="SourceGraphic" in2="blur" operator="over" />
+          </filter>
+        </defs>
+        <!-- Lines will be dynamically redrawn or initialized via JS to match nodes exact spots -->
+        <line x1="0" y1="0" x2="0" y2="0" id="line-0" />
+        <line x1="0" y1="0" x2="0" y2="0" id="line-1" />
+        <line x1="0" y1="0" x2="0" y2="0" id="line-2" />
+        <line x1="0" y1="0" x2="0" y2="0" id="line-3" />
+        <line x1="0" y1="0" x2="0" y2="0" id="line-4" />
+        <line x1="0" y1="0" x2="0" y2="0" id="line-5" />
+      </svg>
+
+      <!-- Central Node: The Hub -->
+      <div id="center-node" class="node central-node active" onclick="zoomToCenter()">
+        <div class="node-glow"></div>
+        <div class="central-content">
+          <div class="badge">DEVELOPER ACADEMY</div>
+          <h1>JavaScript</h1>
+          <div class="sub-title">Mastering Functions</div>
+          <p class="tagline">Write elegant, reusable, and modular code like a software engineer</p>
+          <div class="hint">Click Orbiting Nodes or use Arrow Keys / Spacebar to Explore</div>
+        </div>
+      </div>
+
+      <!-- Node 1: The Problem of Repetition (DRY) -->
+      <div class="node orbiting-node" id="node-0" style="--angle: 0deg;" onclick="zoomToNode(0)">
+        <div class="node-card">
+          <div class="card-header">
+            <span class="step-num">ZOOM 01 //</span>
+            <h3>The Problem of Repetition</h3>
+          </div>
+          <div class="card-content">
+            <div class="text-block">
+              <h4>The DRY Principle</h4>
+              <p class="highlight-text">Don't Repeat Yourself</p>
+              <blockquote>"Write once, use a thousand times."</blockquote>
+            </div>
+
+            <!-- Interactive Widget: DRY Simulator -->
+            <div class="widget dry-simulator">
+              <div class="sim-panel">
+                <div class="panel-header">MANUAL CODE (Drawing by hand)</div>
+                <div class="panel-body scrollable" id="manual-output">
+                  <div class="empty-placeholder">Click 'Write Line' below to type out copy-paste code...</div>
+                </div>
+                <button class="btn btn-secondary" onclick="addManualLine(event)">✏️ Write Line (Manual)</button>
+              </div>
+              <div class="sim-panel">
+                <div class="panel-header">AUTOMATED (Rubber Stamp)</div>
+                <div class="panel-body scrollable" id="automated-output">
+                  <div class="empty-placeholder">Click 'Stamp Code' to run function...</div>
+                </div>
+                <button class="btn btn-cyan" onclick="triggerDryStamp(event)"> Stamp Code (Automated)</button>
+              </div>
+            </div>
+            
+            <div class="warning-alert">
+              <span class="warning-icon">⚠️</span>
+              <div class="warning-desc">
+                <strong>DRY Violation Warning:</strong> Copy-pasting code breeds bugs. If you change a bug in one place, you must hunt down all 99 other places.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Node 2: Anatomy of a Traditional Function -->
+      <div class="node orbiting-node" id="node-1" style="--angle: 60deg;" onclick="zoomToNode(1)">
+        <div class="node-card">
+          <div class="card-header">
+            <span class="step-num">ZOOM 02 //</span>
+            <h3>Anatomy of a Function</h3>
+          </div>
+          <div class="card-content">
+            <div class="text-block">
+              <h4>Declaration vs. Invocation</h4>
+              <p>Understanding the blueprint structure vs. launching the engine.</p>
+            </div>
+
+            <!-- Code Highlighting Sandbox -->
+            <div class="code-editor-box">
+              <div class="editor-header">
+                <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                <span class="editor-title">racecar.js</span>
+              </div>
+              <div class="code-line">
+                <span class="token keyword" data-tooltip="keyword">function</span> 
+                <span class="token name" data-tooltip="name">startRaceCar</span><span class="token parens" data-tooltip="parameters">()</span> 
+                <span class="token curly" data-tooltip="block">{</span>
+              </div>
+              <div class="code-line indent">
+                <span class="token console">console</span>.<span class="token method">log</span>(<span class="token string">"🏎️ VROOOOOM!"</span>);
+              </div>
+              <div class="code-line">
+                <span class="token curly" data-tooltip="block">}</span>
+              </div>
+              <div class="code-line separator"></div>
+              <div class="code-line highlight-call">
+                <span class="token name" data-tooltip="invocation">startRaceCar</span><span class="token parens" data-tooltip="invocation">()</span>; <span class="comment">// Invocation (Run it!)</span>
+              </div>
+              
+              <!-- Hover dynamic tooltip box -->
+              <div class="tooltip-display" id="anatomy-tooltip">Hover over the colored code blocks to inspect the engine elements.</div>
+            </div>
+
+            <!-- Metaphor Interaction -->
+            <div class="widget engine-sandbox">
+              <div class="engine-display">
+                <div class="dashboard">
+                  <div class="gauge" id="rpm-gauge">
+                    <svg viewBox="0 0 100 50">
+                      <path d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke="#223" stroke-width="8"></path>
+                      <path d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke="url(#gauge-grad)" stroke-width="8" stroke-dasharray="125" stroke-dashoffset="125" id="gauge-fill"></path>
+                      <line x1="50" y1="50" x2="50" y2="15" stroke="#ef4444" stroke-width="3" id="gauge-needle"></line>
+                    </svg>
+                    <span class="gauge-label">RPM × 1000</span>
+                  </div>
+                  <div class="status-panel">
+                    <span class="lbl">ENGINE STATUS</span>
+                    <span class="val status-off" id="engine-status">STANDBY (Declared)</span>
+                  </div>
+                </div>
+                <div class="key-ignition" id="key-switch">
+                  <div class="key-icon" onclick="turnIgnitionKey(event)">🔑</div>
+                  <span class="key-label">CLICK KEY TO START</span>
+                </div>
+              </div>
+              <div class="sim-terminal" id="engine-terminal">> Code output terminal...</div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Node 3: Dynamic Functions (Parameters & Return) -->
+      <div class="node orbiting-node" id="node-2" style="--angle: 120deg;" onclick="zoomToNode(2)">
+        <div class="node-card">
+          <div class="card-header">
+            <span class="step-num">ZOOM 03 //</span>
+            <h3>Dynamic Functions</h3>
+          </div>
+          <div class="card-content">
+            <div class="text-block">
+              <h4>Parameters (Inputs) & Return (Outputs)</h4>
+              <p class="warning-text">Crucial concept: <code>console.log()</code> is NOT the same as <code>return</code>!</p>
+            </div>
+
+            <!-- Interactive Espresso Machine -->
+            <div class="widget espresso-machine-widget">
+              <div class="control-pannel">
+                <div class="input-group">
+                  <label for="coffee-beans">Parameters: Beans (Input 1)</label>
+                  <select id="coffee-beans">
+                    <option value="Arabica 🫘">Arabica Beans (Premium)</option>
+                    <option value="Robusta 🫘">Robusta Beans (Strong)</option>
+                    <option value="Decaf 🫘">Decaf Beans (Mild)</option>
+                  </select>
+                </div>
+                <div class="input-group">
+                  <label for="coffee-cups">Parameters: Cups (Input 2)</label>
+                  <input type="range" id="coffee-cups" min="1" max="3" value="1">
+                  <span id="cups-count">1 Cup</span>
+                </div>
+                <div class="input-group">
+                  <label>Execution Method:</label>
+                  <div class="radio-group">
+                    <label class="radio-label">
+                      <input type="radio" name="execution-type" value="log" checked> 
+                      <span>Just console.log() (Side-Effect)</span>
+                    </label>
+                    <label class="radio-label">
+                      <input type="radio" name="execution-type" value="return"> 
+                      <span>Use return (Actual Value)</span>
+                    </label>
+                  </div>
+                </div>
+                <button class="btn btn-purple" onclick="brewCoffeeMachine(event)">☕ Run brewCoffee()</button>
+              </div>
+
+              <div class="machine-visualization">
+                <div class="espresso-machine">
+                  <div class="machine-top"></div>
+                  <div class="machine-nozzle">
+                    <div class="liquid-stream" id="coffee-stream"></div>
+                  </div>
+                  <div class="machine-plate">
+                    <div class="coffee-cup" id="coffee-cup"></div>
+                  </div>
+                </div>
+                <div class="terminal-log">
+                  <div class="terminal-header">Terminal Console Log</div>
+                  <div class="terminal-content" id="espresso-terminal">> Ready to brew...</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="code-snapshot">
+              <pre><code><span class="keyword">function</span> <span class="title">brewCoffee</span>(beans, cups) {
+  <span class="built_in">console</span>.log(<span class="string">"🔊 *Grrr grinding "</span> + beans + <span class="string">"*"</span>); <span class="comment">// Side-effect</span>
+  <span class="keyword">return</span> <span class="string">"☕"</span>.repeat(cups); <span class="comment">// The actual output!</span>
+}</code></pre>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Node 4: Evolution - Arrow Functions (ES6) -->
+      <div class="node orbiting-node" id="node-3" style="--angle: 180deg;" onclick="zoomToNode(3)">
+        <div class="node-card">
+          <div class="card-header">
+            <span class="step-num">ZOOM 04 //</span>
+            <h3>Evolution: Arrow Functions</h3>
+          </div>
+          <div class="card-content">
+            <div class="text-block">
+              <h4>Modern Syntax (ES6)</h4>
+              <p>Removing code noise. Text messages vs. formal letters.</p>
+            </div>
+
+            <!-- Syntax Morph Widget -->
+            <div class="widget morph-widget">
+              <div class="morph-toggle-bar">
+                <button class="btn-toggle active" id="btn-trad" onclick="toggleSyntax(event, 'traditional')">Traditional ES5</button>
+                <button class="btn-toggle" id="btn-arrow" onclick="toggleSyntax(event, 'arrow')">Modern Arrow ES6</button>
+              </div>
+
+              <div class="code-container">
+                <div class="code-display" id="morphing-code">
+                  <!-- JS inserts content here with CSS animation classes -->
+                </div>
+              </div>
+
+              <div class="morph-rules">
+                <h5>Rules of the Morph:</h5>
+                <ul class="rule-list">
+                  <li id="rule-keyword">❌ Drop the <code>function</code> keyword. Declare it as a variable (<code>const</code> / <code>let</code>).</li>
+                  <li id="rule-arrow">➡️ Insert the Fat Arrow (<code>=&gt;</code>) between inputs and code block.</li>
+                  <li id="rule-braces" class="hidden">⚡ Single expression? Delete <code>{ }</code> brackets AND the <code>return</code> keyword (Implied Return!).</li>
+                  <li id="rule-parens" class="hidden">👤 Exactly 1 parameter? You can drop the parenthesis <code>( )</code>.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="metaphor-box text-block">
+              <strong>Visual Metaphor:</strong> Traditional functions are formal letters. Arrow functions are quick texts. Less friction, direct communication, same outcome.
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Node 5: Live Coding Demo -->
+      <div class="node orbiting-node" id="node-4" style="--angle: 240deg;" onclick="zoomToNode(4)">
+        <div class="node-card">
+          <div class="card-header">
+            <span class="step-num">ZOOM 05 //</span>
+            <h3>Live Code: RPG Combat</h3>
+          </div>
+          <div class="card-content">
+            <div class="text-block">
+              <h4>RPG Combat: Critical Hit Calculator</h4>
+              <p>See variables, logic, and random numbers unite under a single reusable function.</p>
+            </div>
+
+            <!-- RPG Sandbox Game -->
+            <div class="widget rpg-sandbox">
+              <div class="rpg-battleground">
+                <div class="goblin-wrapper">
+                  <div class="goblin" id="goblin-sprite">
+                    <svg viewBox="0 0 100 100" class="goblin-svg">
+                      <!-- Cute geeky green goblin -->
+                      <ellipse cx="50" cy="55" rx="25" ry="30" fill="#2d6a4f" />
+                      <circle cx="50" cy="35" r="22" fill="#40916c" />
+                      <!-- Ears -->
+                      <polygon points="28,30 10,20 28,40" fill="#40916c" />
+                      <polygon points="72,30 90,20 72,40" fill="#40916c" />
+                      <!-- Eyes -->
+                      <circle cx="42" cy="32" r="4" fill="#fff" />
+                      <circle cx="42" cy="32" r="1.5" fill="#000" />
+                      <circle cx="58" cy="32" r="4" fill="#fff" />
+                      <circle cx="58" cy="32" r="1.5" fill="#000" />
+                      <!-- Fangs/Mouth -->
+                      <path d="M 40 46 Q 50 50 60 46" fill="none" stroke="#1b4332" stroke-width="2" />
+                      <polygon points="43,47 46,52 48,47" fill="#fff" />
+                      <polygon points="57,47 54,52 52,47" fill="#fff" />
+                      <!-- Shield / Sword -->
+                      <rect x="70" y="55" width="6" height="30" rx="2" fill="#7f5539" />
+                      <rect x="63" y="62" width="20" height="4" rx="1" fill="#7f5539" />
+                    </svg>
+                    <div class="dmg-popup" id="rpg-dmg-popup">CRIT!</div>
+                  </div>
+                  <div class="hp-bar-container">
+                    <div class="hp-bar" id="goblin-hp" style="width: 100%;"></div>
+                    <span class="hp-txt" id="goblin-hp-text">Goblin Level 5: 100/100 HP</span>
+                  </div>
+                </div>
+
+                <div class="rpg-hud">
+                  <div class="rpg-controls">
+                    <div class="slider-group">
+                      <label for="rpg-damage">Base Spell Power:</label>
+                      <input type="range" id="rpg-damage" min="10" max="60" value="30">
+                      <span id="lbl-rpg-damage">30 DMG</span>
+                    </div>
+                    <div class="slider-group">
+                      <label for="rpg-crit">Critical Chance:</label>
+                      <input type="range" id="rpg-crit" min="0" max="100" value="30">
+                      <span id="lbl-rpg-crit">30%</span>
+                    </div>
+                    <button class="btn btn-coral" onclick="triggerRpgAttack(event)">⚔️ Attack (Invoke Calculator)</button>
+                    <button class="btn btn-secondary btn-small" onclick="resetRpgGoblin(event)">💖 Respawn Goblin</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="rpg-logs" id="rpg-combat-logs">> Spawned Goblin. Ready to engage.</div>
+            </div>
+
+            <!-- Code Drawer Toggle -->
+            <div class="code-reveal-section">
+              <button class="btn btn-secondary btn-full" onclick="toggleRpgCode(event)">Toggle Damage Calculator Source Code</button>
+              <div class="code-reveal-container" id="rpg-code-drawer">
+                <pre><code><span class="keyword">function</span> <span class="title">calculateDamage</span>(baseDmg, critChance) {
+  <span class="keyword">const</span> roll = <span class="built_in">Math</span>.random() * <span class="number">100</span>; <span class="comment">// 0 to 100</span>
+  <span class="keyword">const</span> isCrit = roll &lt; critChance;
+  
+  <span class="comment">// 2x multiplier for critical strike</span>
+  <span class="keyword">const</span> finalDamage = isCrit ? baseDmg * <span class="number">2</span> : baseDmg;
+  
+  <span class="keyword">return</span> {
+    damage: Math.round(finalDamage),
+    isCritical: isCrit
+  };
+}</code></pre>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Node 6: Best Practices (Clean Code) -->
+      <div class="node orbiting-node" id="node-5" style="--angle: 300deg;" onclick="zoomToNode(5)">
+        <div class="node-card">
+          <div class="card-header">
+            <span class="step-num">ZOOM 06 //</span>
+            <h3>Best Practices: Clean Code</h3>
+          </div>
+          <div class="card-content">
+            <div class="text-block">
+              <h4>The 3 Rules of Clean Code</h4>
+              <p>Write programs for humans first, computers second. Be the engineer you want to work with.</p>
+            </div>
+
+            <!-- Clean Code Comparison Game -->
+            <div class="widget clean-code-widget">
+              <div class="card-comparison">
+                <div class="compare-row" onclick="selectBestPractice(0)">
+                  <div class="compare-card bad" id="cp-bad-0">
+                    <span class="rating-badge">BAD PRACTICE</span>
+                    <pre><code>function f1(x) {
+  return x * 0.15;
+}</code></pre>
+                  </div>
+                  <div class="compare-card good" id="cp-good-0">
+                    <span class="rating-badge">GOOD PRACTICE</span>
+                    <pre><code>function calculateSalesTax(price) {
+  const TAX_RATE = 0.15;
+  return price * TAX_RATE;
+}</code></pre>
+                  </div>
+                </div>
+
+                <div class="compare-row hidden" id="cp-row-1" onclick="selectBestPractice(1)">
+                  <div class="compare-card bad" id="cp-bad-1">
+                    <span class="rating-badge">BAD (Monolithic Blob)</span>
+                    <pre><code>function processUser(user) {
+  // 1. Validate credentials
+  // 2. Hash password
+  // 3. Save to SQL Database
+  // 4. Send email welcome report
+}</code></pre>
+                  </div>
+                  <div class="compare-card good" id="cp-good-1">
+                    <span class="rating-badge">GOOD (Decoupled SRP)</span>
+                    <pre><code>function registerUser(user) {
+  validateUser(user);
+  saveUserToDatabase(user);
+  sendWelcomeEmail(user.email);
+}</code></pre>
+                  </div>
+                </div>
+
+                <div class="compare-row hidden" id="cp-row-2" onclick="selectBestPractice(2)">
+                  <div class="compare-card bad" id="cp-bad-2">
+                    <span class="rating-badge">BAD (Too "Clever")</span>
+                    <pre><code>const calc = (a, b) => 
+  a.filter(x => !b.includes(x));</code></pre>
+                  </div>
+                  <div class="compare-card good" id="cp-good-2">
+                    <span class="rating-badge">GOOD (Readable / Self-Doc)</span>
+                    <pre><code>function getUniqueElements(listA, listB) {
+  return listA.filter(
+    item => !listB.includes(item)
+  );
+}</code></pre>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Interactive Progress -->
+              <div class="game-hud">
+                <span class="game-status-msg" id="best-practice-msg">Rule 1: Use Descriptive Names (Verb + Noun). Click the correct card above.</span>
+                <div class="game-dots">
+                  <span class="dot active" id="game-dot-0"></span>
+                  <span class="dot" id="game-dot-1"></span>
+                  <span class="dot" id="game-dot-2"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Organized toolbox metaphor overlay -->
+            <div class="widget toolbox-visualizer">
+              <div class="toolbox-toggle-bar">
+                <span>Visual Metaphor: Code Quality Blueprint</span>
+                <button class="btn btn-secondary btn-small" onclick="toggleToolbox(event)">Toggle State</button>
+              </div>
+              <div class="toolbox-container drawer-messy" id="toolbox-view">
+                <div class="blueprint-content" id="toolbox-desc">
+                  🚫 CURRENT: Messy Cable Drawer (Untranslated spaghetti variables, zero comments, blocks doing 10 things at once). Click Toggle State.
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- HUD: Head-Up-Display Navigation Panel (Floating on Top) -->
+  <div class="hud-container">
+    <div class="hud-left">
+      <button class="btn-hud" onclick="zoomToCenter()" title="Overview Canvas">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Overview</span>
+      </button>
+    </div>
+    
+    <div class="hud-center">
+      <button class="btn-hud" onclick="navigatePresentation(-1)" title="Previous Slide (Left Arrow)">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div class="slide-indicator">
+        <span id="current-slide-lbl">OVERVIEW</span>
+        <div class="slide-pips">
+          <span class="pip active" onclick="zoomToCenter()"></span>
+          <span class="pip" onclick="zoomToNode(0)"></span>
+          <span class="pip" onclick="zoomToNode(1)"></span>
+          <span class="pip" onclick="zoomToNode(2)"></span>
+          <span class="pip" onclick="zoomToNode(3)"></span>
+          <span class="pip" onclick="zoomToNode(4)"></span>
+          <span class="pip" onclick="zoomToNode(5)"></span>
+        </div>
+      </div>
+      <button class="btn-hud" onclick="navigatePresentation(1)" title="Next Slide (Right Arrow / Spacebar)">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+
+    <div class="hud-right">
+      <button class="btn-hud toggle-notes-btn" onclick="toggleSpeakerNotes()" title="Toggle Speaker Notes">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>Presenter Notes</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Speaker Notes Panel -->
+  <div class="speaker-notes-drawer closed" id="speaker-notes-panel">
+    <div class="notes-header">
+      <h4>🎙️ PRESENTER SPEAKER NOTES</h4>
+      <button class="close-notes-btn" onclick="toggleSpeakerNotes()">×</button>
+    </div>
+    <div class="notes-body" id="notes-content-box">
+      <!-- Dynamic notes loaded by javascript depending on active slide -->
+      <p>Select a node to review corresponding teacher notes, pedagogical questions, and explanations.</p>
+    </div>
+  </div>
+
+  <!-- Hidden templates for speaker notes content, fetched by Javascript -->
+  <div id="notes-templates" style="display: none;">
+    <div class="notes-slide" data-index="-1">
+      <h5>🎓 Welcome to "JavaScript: Mastering Functions"</h5>
+      <p><strong>Goal:</strong> Guide young students into functions as their first superpower of code modularization. Establish a developer-centric tone. Explain that functions are not magic tricks, but calculated blueprints to resolve real-world software repetition.</p>
+      <ul>
+        <li>Introduce yourself as their Senior Architect. Explain that they are junior software developers starting their first core training phase.</li>
+        <li>Briefly walk through the orbit map: the core concept (Functions) in the center, and 6 orbiting systems they will master.</li>
+      </ul>
+    </div>
+    
+    <div class="notes-slide" data-index="0">
+      <h5>🧩 Zoom 1: The Problem of Repetition</h5>
+      <p><strong>Metaphor:</strong> Stamping a logo on 100 envelopes vs. drawing it by hand 100 times. We are programmers; our job is to automate. We hate manual labor!</p>
+      <ul>
+        <li>Show students the manual clicker on screen. Ask them: "Imagine clicking 'Write Line' a thousand times in a real codebase. What happens when your team decides the message should be 'Welcome Admin' instead of 'Welcome User'?"</li>
+        <li>Discuss the <strong>DRY Principle (Don't Repeat Yourself)</strong>. Repetitive code is a maintenance nightmare. Explain that copying and pasting code is a direct path to production failures.</li>
+      </ul>
+    </div>
+
+    <div class="notes-slide" data-index="1">
+      <h5>🏎️ Zoom 2: Anatomy of a Traditional Function</h5>
+      <p><strong>Metaphor:</strong> Building a race car engine is declaring the function. It won't move until you put the key in and turn it—that's invoking the function.</p>
+      <ul>
+        <li>Walk through the syntactic building blocks:
+          <ul>
+            <li><code>function</code> keyword: The compiler reserves space.</li>
+            <li>Name (Identifier): Self-documenting label.</li>
+            <li>Parenthesis <code>()</code>: Input gates (empty for now).</li>
+            <li>Brackets <code>{}</code>: The engine chamber (block statement).</li>
+          </ul>
+        </li>
+        <li>Point out the difference between declaration (engine sitting on a stand) and invocation (revving the engine). Let them click the ignition key on screen to see the tachometer needle spin up and output printed.</li>
+      </ul>
+    </div>
+
+    <div class="notes-slide" data-index="2">
+      <h5>☕ Zoom 3: Dynamic Functions (Parameters & Return)</h5>
+      <p><strong>Metaphor:</strong> The espresso machine. Parameters are the water and coffee beans you put in. The <code>return</code> is the hot coffee you get out. <code>console.log()</code> is just the grinding noise—good to know it's working, but you can't drink the noise.</p>
+      <ul>
+        <li>Explain that parameters act as local variables inside the function that receive real data (arguments) during execution.</li>
+        <li>Highlight the classic beginner trap: thinking <code>console.log()</code> outputs a value. Show them the demo: running the espresso machine with "Just log it" makes noise in the console, but the cup stays empty! To get the coffee cup to use in other parts of the code, we must <code>return</code> it.</li>
+      </ul>
+    </div>
+
+    <div class="notes-slide" data-index="3">
+      <h5>⚡ Zoom 4: Evolution - Arrow Functions (ES6)</h5>
+      <p><strong>Metaphor:</strong> Traditional functions are like sending a formal email; Arrow functions are like sending a quick, modern text message.</p>
+      <ul>
+        <li>Show them how Arrow syntax strips away boilerplates (like the <code>function</code> keyword and brackets for simple lines).</li>
+        <li>Highlight how JS evolved to be more functional. In modern software engineering teams (React, Node, etc.), Arrow functions are the standard structure.</li>
+        <li>Demonstrate the "implied return" concept. If there are no brackets, the expression output is returned automatically!</li>
+      </ul>
+    </div>
+
+    <div class="notes-slide" data-index="4">
+      <h5>🎮 Zoom 5: Live Coding Demo - Critical Hit Calculator</h5>
+      <p><strong>Focus:</strong> Space for live coding. Demonstrate how real game engines calculate combat equations using randomness.</p>
+      <ul>
+        <li>Let students look at the RPG combat simulator. Adjust the base damage and crit multipliers.</li>
+        <li>Invoke the attack function on screen to roll a critical hit or standard damage. Show how <code>Math.random()</code> generates a number from 0-1, which we scale to 100 to evaluate a percentile threshold.</li>
+        <li>Explain that this exact pattern is used in games like World of Warcraft or Cyberpunk 2077 to determine spell output.</li>
+      </ul>
+    </div>
+
+    <div class="notes-slide" data-index="5">
+      <h5>🧰 Zoom 6: Best Practices (Clean Code)</h5>
+      <p><strong>Metaphor:</strong> Bad code is like a messy drawer of tangled cables. Clean code is a well-organized toolbox where the next developer can find exactly what they need.</p>
+      <ul>
+        <li>Discuss why code readability is more important than being clever. "Code is read 10x more than it is written."</li>
+        <li>Go through the three rules:
+          <ol>
+            <li>Descriptive Names: No single letters like `x`, `y`, `f`. Use verbs like `calculateRemainingHealth`.</li>
+            <li>Single Responsibility (SRP): A function should do ONE thing, and do it perfectly.</li>
+            <li>Self-documenting: Well-named variables eliminate the need for excessive comments.</li>
+          </ol>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
