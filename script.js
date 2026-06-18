@@ -173,18 +173,23 @@ document.addEventListener('keydown', (e) => {
 // 5. SVG Lines Setup
 // --------------------------------------------------------------------------
 function initNetworkLines() {
+  const centralRadius = 190; // Half of 380px width of central node
   for (let i = 0; i < totalSlides; i++) {
     const angleDeg = i * 60;
     const angleRad = angleDeg * Math.PI / 180;
-    const x = orbitRadius * Math.cos(angleRad);
-    const y = orbitRadius * Math.sin(angleRad);
+    
+    const startX = centralRadius * Math.cos(angleRad);
+    const startY = centralRadius * Math.sin(angleRad);
+    
+    const endX = orbitRadius * Math.cos(angleRad);
+    const endY = orbitRadius * Math.sin(angleRad);
     
     const line = document.getElementById(`line-${i}`);
     if (line) {
-      line.setAttribute('x1', '0');
-      line.setAttribute('y1', '0');
-      line.setAttribute('x2', x.toString());
-      line.setAttribute('y2', y.toString());
+      line.setAttribute('x1', startX.toString());
+      line.setAttribute('y1', startY.toString());
+      line.setAttribute('x2', endX.toString());
+      line.setAttribute('y2', endY.toString());
     }
   }
 }
