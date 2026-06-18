@@ -290,7 +290,7 @@ body {
    6. Orbiting Cards: Glassmorphism Design
    -------------------------------------------------------------------------- */
 .node-card {
-  width: 580px;
+  width: 800px;
   background: var(--card-bg);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);

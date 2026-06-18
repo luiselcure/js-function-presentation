@@ -34,10 +34,12 @@ function zoomToCenter() {
   activeIndex = -1;
   
   // Calculate responsive scale for overview
+  // We prioritize the readability of the central node rather than forcing all 
+  // outermost edges to fit perfectly, which makes everything too small.
   let scale = 0.85;
-  if (window.innerWidth < 1400) scale = 0.65;
-  if (window.innerWidth < 900) scale = 0.45;
-  if (window.innerWidth < 600) scale = 0.3;
+  if (window.innerWidth < 1400) scale = 0.75;
+  if (window.innerWidth < 900) scale = 0.55;
+  if (window.innerWidth < 600) scale = 0.4;
 
   // Overview is always centered at (0, 0) translation relative to default position
   canvas.style.transform = `scale(${scale}) translate(0px, 0px)`;
@@ -57,15 +59,27 @@ function zoomToNode(index) {
   const targetX = orbitRadius * Math.cos(angleRad);
   const targetY = orbitRadius * Math.sin(angleRad);
 
-  // Responsive zooming scales
-  let scale = 1.6;
-  if (window.innerWidth < 1400) scale = 1.3;
-  if (window.innerWidth < 900) scale = 1.0;
-  if (window.innerWidth < 600) scale = 0.75;
+  // Calculate dynamic scale based on viewport to ensure the card fits perfectly on ANY screen
+  const CARD_WIDTH = 800; // Base width of the card
+  const CARD_HEIGHT = 600; // Estimated max height of cards
+
+  // We want the card to fit inside the screen, leaving room for the HUD at the bottom
+  const availableWidth = window.innerWidth * 0.85;
+  const availableHeight = window.innerHeight - 140; // 140px buffer for the HUD
+
+  // Determine the smallest scale needed to fit both constraints
+  let scale = Math.min(availableWidth / CARD_WIDTH, availableHeight / CARD_HEIGHT);
+  
+  // Clamp scale to sensible minimum and maximum bounds
+  if (scale > 1.3) scale = 1.3;
+  if (scale < 0.45) scale = 0.45;
+
+  // Offset upwards so the bottom HUD doesn't overlap
+  const yOffset = 80 / scale;
 
   // Prezi transform math: translate in raw canvas coordinates (negative of node offset)
   // then scale. This moves the node to center (0,0) and zooms in.
-  canvas.style.transform = `scale(${scale}) translate(${-targetX}px, ${-targetY}px)`;
+  canvas.style.transform = `scale(${scale}) translate(${-targetX}px, ${-targetY - yOffset}px)`;
 
   updatePresentationUI();
 }
