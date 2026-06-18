@@ -504,67 +504,67 @@
     </div>
 
     <div class="hud-right">
-      <button class="btn-hud toggle-notes-btn" onclick="toggleSpeakerNotes()" title="Toggle Speaker Notes">
+      <button class="btn-hud toggle-notes-btn" onclick="toggleSpeakerNotes()" title="Toggle Class Notes">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        <span>Presenter Notes</span>
+        <span>Class Notes</span>
       </button>
     </div>
   </div>
 
-  <!-- Speaker Notes Panel -->
+  <!-- Class Notes Panel -->
   <div class="speaker-notes-drawer closed" id="speaker-notes-panel">
     <div class="notes-header">
-      <h4>🎙️ PRESENTER SPEAKER NOTES</h4>
+      <h4>📚 CLASS NOTES</h4>
       <button class="close-notes-btn" onclick="toggleSpeakerNotes()">×</button>
     </div>
     <div class="notes-body" id="notes-content-box">
       <!-- Dynamic notes loaded by javascript depending on active slide -->
-      <p>Select a node to review corresponding teacher notes, pedagogical questions, and explanations.</p>
+      <p>Select a node to review corresponding class notes, key concepts, and explanations.</p>
     </div>
   </div>
 
-  <!-- Hidden templates for speaker notes content, fetched by Javascript -->
+  <!-- Hidden templates for class notes content, fetched by Javascript -->
   <div id="notes-templates" style="display: none;">
     <div class="notes-slide" data-index="-1">
       <h5>🎓 Welcome to "JavaScript: Mastering Functions"</h5>
-      <p><strong>Goal:</strong> Guide young students into functions as their first superpower of code modularization. Establish a developer-centric tone. Explain that functions are not magic tricks, but calculated blueprints to resolve real-world software repetition.</p>
+      <p><strong>Goal:</strong> Welcome to your core training phase! Here, you'll learn how functions act as your first superpower for code modularization. Functions are not magic tricks, but calculated blueprints to resolve real-world software repetition.</p>
       <ul>
-        <li>Introduce yourself as their Senior Architect. Explain that they are junior software developers starting their first core training phase.</li>
-        <li>Briefly walk through the orbit map: the core concept (Functions) in the center, and 6 orbiting systems they will master.</li>
+        <li>Explore the orbit map: the core concept (Functions) is in the center, surrounded by 6 orbiting systems you will master.</li>
+        <li>Click around or use your arrow keys to navigate through each concept.</li>
       </ul>
     </div>
     
     <div class="notes-slide" data-index="0">
       <h5>🧩 Zoom 1: The Problem of Repetition</h5>
-      <p><strong>Metaphor:</strong> Stamping a logo on 100 envelopes vs. drawing it by hand 100 times. We are programmers; our job is to automate. We hate manual labor!</p>
+      <p><strong>Metaphor:</strong> Stamping a logo on 100 envelopes vs. drawing it by hand 100 times. As programmers, our job is to automate. We hate manual labor!</p>
       <ul>
-        <li>Show students the manual clicker on screen. Ask them: "Imagine clicking 'Write Line' a thousand times in a real codebase. What happens when your team decides the message should be 'Welcome Admin' instead of 'Welcome User'?"</li>
-        <li>Discuss the <strong>DRY Principle (Don't Repeat Yourself)</strong>. Repetitive code is a maintenance nightmare. Explain that copying and pasting code is a direct path to production failures.</li>
+        <li>Try the manual clicker on the screen. Imagine having to click 'Write Line' a thousand times in a real codebase. What happens when your team decides the message should change? You'd have to edit it a thousand times!</li>
+        <li><strong>DRY Principle (Don't Repeat Yourself):</strong> Repetitive code is a maintenance nightmare. Copying and pasting code is a direct path to bugs and production failures.</li>
       </ul>
     </div>
 
     <div class="notes-slide" data-index="1">
       <h5>🏎️ Zoom 2: Anatomy of a Traditional Function</h5>
-      <p><strong>Metaphor:</strong> Building a race car engine is declaring the function. It won't move until you put the key in and turn it—that's invoking the function.</p>
+      <p><strong>Metaphor:</strong> Building a race car engine is like declaring a function. It won't move until you put the key in and turn it—that's invoking the function.</p>
       <ul>
-        <li>Walk through the syntactic building blocks:
+        <li>The syntactic building blocks:
           <ul>
-            <li><code>function</code> keyword: The compiler reserves space.</li>
-            <li>Name (Identifier): Self-documenting label.</li>
-            <li>Parenthesis <code>()</code>: Input gates (empty for now).</li>
-            <li>Brackets <code>{}</code>: The engine chamber (block statement).</li>
+            <li><code>function</code> keyword: Tells the compiler to reserve space.</li>
+            <li>Name (Identifier): A self-documenting label for your action.</li>
+            <li>Parenthesis <code>()</code>: Input gates for your data.</li>
+            <li>Brackets <code>{}</code>: The engine chamber (your block of code).</li>
           </ul>
         </li>
-        <li>Point out the difference between declaration (engine sitting on a stand) and invocation (revving the engine). Let them click the ignition key on screen to see the tachometer needle spin up and output printed.</li>
+        <li>Understand the difference between <strong>declaration</strong> (the engine sitting on a stand) and <strong>invocation</strong> (revving the engine). Try clicking the ignition key to see the engine come to life!</li>
       </ul>
     </div>
 
     <div class="notes-slide" data-index="2">
       <h5>☕ Zoom 3: Dynamic Functions (Parameters & Return)</h5>
-      <p><strong>Metaphor:</strong> The espresso machine. Parameters are the water and coffee beans you put in. The <code>return</code> is the hot coffee you get out. <code>console.log()</code> is just the grinding noise—good to know it's working, but you can't drink the noise.</p>
+      <p><strong>Metaphor:</strong> Think of an espresso machine. Parameters are the water and coffee beans you put in as inputs. The <code>return</code> is the hot coffee you get out. <code>console.log()</code> is just the grinding noise—good to know it's working, but you can't drink the noise!</p>
       <ul>
-        <li>Explain that parameters act as local variables inside the function that receive real data (arguments) during execution.</li>
-        <li>Highlight the classic beginner trap: thinking <code>console.log()</code> outputs a value. Show them the demo: running the espresso machine with "Just log it" makes noise in the console, but the cup stays empty! To get the coffee cup to use in other parts of the code, we must <code>return</code> it.</li>
+        <li>Parameters act as local variables inside the function that receive real data (arguments) when you execute the function.</li>
+        <li><strong>The Classic Beginner Trap:</strong> Believing <code>console.log()</code> outputs a usable value. Try running the espresso machine with "Just log it"—it makes noise in the console, but the cup stays empty! To get the coffee cup to use in other parts of the code, you must <code>return</code> it.</li>
       </ul>
     </div>
 
@@ -572,32 +572,32 @@
       <h5>⚡ Zoom 4: Evolution - Arrow Functions (ES6)</h5>
       <p><strong>Metaphor:</strong> Traditional functions are like sending a formal email; Arrow functions are like sending a quick, modern text message.</p>
       <ul>
-        <li>Show them how Arrow syntax strips away boilerplates (like the <code>function</code> keyword and brackets for simple lines).</li>
-        <li>Highlight how JS evolved to be more functional. In modern software engineering teams (React, Node, etc.), Arrow functions are the standard structure.</li>
-        <li>Demonstrate the "implied return" concept. If there are no brackets, the expression output is returned automatically!</li>
+        <li>Arrow syntax strips away boilerplate code (like the <code>function</code> keyword and brackets for simple one-liners).</li>
+        <li>In modern software engineering teams (using React, Node, etc.), Arrow functions are the standard structure.</li>
+        <li><strong>Implied Return:</strong> If there are no brackets <code>{}</code>, the expression output is returned automatically!</li>
       </ul>
     </div>
 
     <div class="notes-slide" data-index="4">
       <h5>🎮 Zoom 5: Live Coding Demo - Critical Hit Calculator</h5>
-      <p><strong>Focus:</strong> Space for live coding. Demonstrate how real game engines calculate combat equations using randomness.</p>
+      <p><strong>Focus:</strong> Discover how real game engines calculate combat equations using variables and randomness.</p>
       <ul>
-        <li>Let students look at the RPG combat simulator. Adjust the base damage and crit multipliers.</li>
-        <li>Invoke the attack function on screen to roll a critical hit or standard damage. Show how <code>Math.random()</code> generates a number from 0-1, which we scale to 100 to evaluate a percentile threshold.</li>
-        <li>Explain that this exact pattern is used in games like World of Warcraft or Cyberpunk 2077 to determine spell output.</li>
+        <li>Interact with the RPG combat simulator. Try adjusting the base damage and critical hit multipliers.</li>
+        <li>Invoke the attack function on screen to roll a critical hit or standard damage. Notice how <code>Math.random()</code> generates a number from 0-1, which we scale up to evaluate a percentage threshold.</li>
+        <li>This exact pattern is used in modern games to calculate spell outputs and damage rolls!</li>
       </ul>
     </div>
 
     <div class="notes-slide" data-index="5">
       <h5>🧰 Zoom 6: Best Practices (Clean Code)</h5>
-      <p><strong>Metaphor:</strong> Bad code is like a messy drawer of tangled cables. Clean code is a well-organized toolbox where the next developer can find exactly what they need.</p>
+      <p><strong>Metaphor:</strong> Bad code is like a messy drawer of tangled cables. Clean code is a well-organized toolbox where the next developer can easily find exactly what they need.</p>
       <ul>
-        <li>Discuss why code readability is more important than being clever. "Code is read 10x more than it is written."</li>
-        <li>Go through the three rules:
+        <li>Code readability is more important than being clever. "Code is read 10x more than it is written."</li>
+        <li><strong>The 3 Golden Rules:</strong>
           <ol>
-            <li>Descriptive Names: No single letters like `x`, `y`, `f`. Use verbs like `calculateRemainingHealth`.</li>
-            <li>Single Responsibility (SRP): A function should do ONE thing, and do it perfectly.</li>
-            <li>Self-documenting: Well-named variables eliminate the need for excessive comments.</li>
+            <li><strong>Descriptive Names:</strong> Avoid single letters like `x` or `y`. Use clear verb phrases like `calculateRemainingHealth`.</li>
+            <li><strong>Single Responsibility (SRP):</strong> A function should do ONE thing, and do it perfectly.</li>
+            <li><strong>Self-documenting:</strong> Well-named variables eliminate the need for excessive comments.</li>
           </ol>
         </li>
       </ul>
