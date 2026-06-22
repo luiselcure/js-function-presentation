@@ -1369,6 +1369,7 @@ svg {
   font-weight: 700;
   padding: 2px 6px;
   border-radius: 4px;
+  visibility: hidden; /* Hidden by default for the classroom game */
 }
 
 .bad .rating-badge {
@@ -1381,6 +1382,12 @@ svg {
   background: rgba(16, 185, 129, 0.1);
   color: var(--neon-green);
   border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+/* Reveal rating badge when card is selected */
+.compare-card.selected-correct .rating-badge,
+.compare-card.selected-wrong .rating-badge {
+  visibility: visible;
 }
 
 /* Success/Fail Visual Selection Glows */
